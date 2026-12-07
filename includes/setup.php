@@ -27,6 +27,12 @@ add_action('wp_enqueue_scripts', function() {
 add_filter('timber/context', function ($context) {
     $context['turnstile_site_key'] = defined('TURNSTILE_SITE_KEY') ? TURNSTILE_SITE_KEY : '';
     $context['promo'] = abc_promo_context();
+    // Menú «Cursos» del navbar: todos los cursos publicados, en el mismo orden que la portada.
+    $context['cursos_menu'] = Timber::get_posts([
+        'post_type'      => 'courses',
+        'posts_per_page' => -1,
+        'orderby'        => ['menu_order' => 'ASC', 'title' => 'ASC'],
+    ]);
     return $context;
 });
 /**

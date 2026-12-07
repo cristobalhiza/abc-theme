@@ -43,24 +43,16 @@
                     x-transition:leave-end="opacity-0 translate-y-2"
                     class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-64 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden py-2">
 
-                    <a href="{{ site.url }}/courses/licencia-clase-b"
-                        class="block px-5 py-3 hover:bg-background-light group transition-colors">
-                        <span class="block text-sm font-bold text-text-main group-hover:text-primary">Licencia Clase
-                            B</span>
-                        <span class="block text-xs text-muted mt-0.5">Para vehículos particulares</span>
-                    </a>
-                    <a href="{{ site.url }}/courses/profesional-a2"
-                        class="block px-5 py-3 hover:bg-background-light group transition-colors border-t border-gray-50">
-                        <span class="block text-sm font-bold text-text-main group-hover:text-primary">Profesional
-                            A2</span>
-                        <span class="block text-xs text-muted mt-0.5">Transporte de pasajeros</span>
-                    </a>
-                    <a href="{{ site.url }}/courses/profesional-a4"
-                        class="block px-5 py-3 hover:bg-background-light group transition-colors border-t border-gray-50">
-                        <span class="block text-sm font-bold text-text-main group-hover:text-primary">Profesional
-                            A4</span>
-                        <span class="block text-xs text-muted mt-0.5">Transporte de carga pesada</span>
-                    </a>
+                    {# Cursos publicados (orden = campo «Orden»); subtítulo = campo «Subtítulo en el menú» #}
+                    {% for curso in cursos_menu %}
+                        <a href="{{ curso.link }}"
+                            class="block px-5 py-3 hover:bg-background-light group transition-colors{{ loop.first ? '' : ' border-t border-gray-50' }}">
+                            <span class="block text-sm font-bold text-text-main group-hover:text-primary">{{ curso.title }}</span>
+                            {% if curso.meta('_abc_menu_subtitulo') %}
+                                <span class="block text-xs text-muted mt-0.5">{{ curso.meta('_abc_menu_subtitulo') }}</span>
+                            {% endif %}
+                        </a>
+                    {% endfor %}
                     <a href="{{ site.url }}/empresas"
                         class="block px-5 py-3 hover:bg-background-light group transition-colors border-t border-gray-50">
                         <span class="block text-sm font-bold text-text-main group-hover:text-primary">Para
@@ -157,15 +149,10 @@
 
                     <div x-show="mobileCoursesOpen" x-collapse.duration.300ms x-cloak
                         class="flex flex-col gap-4 mt-6 mb-2">
-                        <a href="{{ site.url }}/courses/licencia-clase-b" @click="isMobileMenuOpen = false"
-                            class="text-xl font-bold text-white/80 hover:text-white transition-colors">Licencia Clase
-                            B</a>
-                        <a href="{{ site.url }}/courses/profesional-a2" @click="isMobileMenuOpen = false"
-                            class="text-xl font-bold text-white/80 hover:text-white transition-colors">Profesional
-                            A2</a>
-                        <a href="{{ site.url }}/courses/profesional-a4" @click="isMobileMenuOpen = false"
-                            class="text-xl font-bold text-white/80 hover:text-white transition-colors">Profesional
-                            A4</a>
+                        {% for curso in cursos_menu %}
+                            <a href="{{ curso.link }}" @click="isMobileMenuOpen = false"
+                                class="text-xl font-bold text-white/80 hover:text-white transition-colors">{{ curso.title }}</a>
+                        {% endfor %}
                         <a href="{{ site.url }}/empresas" @click="isMobileMenuOpen = false"
                             class="text-xl font-bold text-white/80 hover:text-white transition-colors pt-2 mt-2 border-t border-white/20">Para
                             empresas</a>

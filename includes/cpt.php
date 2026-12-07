@@ -90,6 +90,8 @@ function abc_attach_curso_meta()
         ->set_context('side')
         ->set_priority('low')
         ->add_fields(array(
+            Field::make('text', 'abc_menu_subtitulo', 'Subtítulo en el menú')
+                ->set_help_text('Texto breve bajo el nombre del curso en el menú «Cursos» (ej.: Para vehículos particulares). El orden del menú es el campo «Orden» de Atributos.'),
             Field::make('image', 'abc_img_secundaria', 'Imagen Secundaria')
                 ->set_value_type('url'),
             Field::make('text', 'abc_woo_id', 'ID WooCommerce')
