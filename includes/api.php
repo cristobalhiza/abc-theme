@@ -83,7 +83,7 @@ function abc_handle_contact_submit(WP_REST_Request $request)
             'Content-Type'  => 'application/json',
         ),
         'body'        => wp_json_encode(array(
-            'from'     => "$from_name <contacto@notificaciones.abcconduccion.cl>",
+            'from'     => "$from_name <contacto@abcconduccion.cl>",
             'to'       => [$to],
             'subject'  => $subject,
             'reply_to' => "$name <$email>",

@@ -1,0 +1,50 @@
+{# Ubicación: templates/components/promo-modal.twig
+   Pop-up promocional (Opciones de la Escuela → Pop-up promocional).
+   Se muestra una vez por dispositivo: al aparecer guarda el identificador de campaña en localStorage. #}
+
+<div x-data="{
+        open: false,
+        clave: {{ promo.clave|json_encode|e('html_attr') }},
+        visto() { try { return localStorage.getItem('abc_promo_visto') === this.clave } catch (e) { return true } },
+        mostrar() { try { localStorage.setItem('abc_promo_visto', this.clave) } catch (e) {} this.open = true }
+     }"
+     x-init="if (!visto()) setTimeout(() => mostrar(), 2500)"
+     @keydown.escape.window="open = false"
+     x-show="open"
+     x-cloak
+     role="dialog" aria-modal="true" aria-label="{{ promo.alt|e('html_attr') }}"
+     class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm"
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0">
+
+    <div @click.away="open = false"
+         class="relative rounded-2xl overflow-hidden max-w-4xl shadow-2xl"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 translate-y-8 scale-95"
+         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+         x-transition:leave-end="opacity-0 translate-y-8 scale-95">
+
+        <button @click="open = false" aria-label="Cerrar" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/80 hover:bg-white backdrop-blur rounded-full flex items-center justify-center text-gray-800 shadow-sm transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        {% set imagen %}
+            <picture>
+                <source media="(min-width: 768px)" srcset="{{ promo.escritorio|e('html_attr') }}">
+                <img src="{{ promo.movil|e('html_attr') }}" alt="{{ promo.alt|e('html_attr') }}" loading="lazy" class="w-full h-auto object-contain max-h-[85vh]">
+            </picture>
+        {% endset %}
+
+        {% if promo.url %}
+            <a href="{{ promo.url|e('html_attr') }}">{{ imagen }}</a>
+        {% else %}
+            {{ imagen }}
+        {% endif %}
+    </div>
+</div>
