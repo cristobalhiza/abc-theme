@@ -4,7 +4,7 @@ $context['post'] = Timber::get_post();
 
 $args = [
     'post_type'      => 'courses',
-    'posts_per_page' => 3,
+    'posts_per_page' => -1, // todos los cursos publicados: la sección es un slider
     'orderby'        => 'menu_order',
     'order'          => 'ASC',
 ];

@@ -17,13 +17,24 @@
             </p>
         </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {# Slider de cursos: desplazamiento nativo con scroll-snap (deslizar en celular, flechas en escritorio).
+           3 tarjetas visibles en escritorio, 2 en tableta y ~1 en celular; cada flecha solo aparece si hay más cursos hacia ese lado (en celular no hay flechas: se desliza). #}
+        <div class="relative"
+             x-data="{
+                prev: false, next: false,
+                upd() { const e = this.$refs.track; this.prev = e.scrollLeft > 4; this.next = e.scrollLeft + e.clientWidth < e.scrollWidth - 4 },
+                mover(d) { const e = this.$refs.track; e.scrollBy({ left: d * (e.firstElementChild.offsetWidth + 32), behavior: 'smooth' }) }
+             }"
+             x-init="$nextTick(() => upd())" @resize.window.debounce.100ms="upd()">
+
+            <div x-ref="track" @scroll.debounce.50ms="upd()" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Cursos"
+                 class="flex gap-8 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 -my-4 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none">
             {% for course in cursos %}
                 
                 {% set is_primary = loop.index == 2 %}
                 {% set price = course.meta('_abc_precio_normal') ?: course.meta('_abc_precio_normal') %}
 
-                <div class="group relative flex flex-col bg-background-light rounded-[24px] overflow-hidden shadow-float border transition-all duration-300 hover:-translate-y-2 hover:shadow-xl {{ is_primary ? 'border-primary ring-4 ring-primary/5' : 'border-transparent' }}">
+                <div class="group relative flex flex-col shrink-0 snap-start w-[85%] sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-background-light rounded-[24px] overflow-hidden shadow-float border transition-all duration-300 hover:-translate-y-2 hover:shadow-xl {{ is_primary ? 'border-primary ring-4 ring-primary/5' : 'border-transparent' }}">
                     
                     {# 1. ENLACE GLOBAL INVISIBLE QUE CUBRE TODA LA TARJETA #}
                     <a href="{{ course.link }}" class="absolute inset-0 z-10" aria-label="Ver detalles de {{ course.title }}"></a>
@@ -87,6 +98,17 @@
                     </div>
                 </div>
             {% endfor %}
+            </div>
+
+            {# Flechas #}
+            <button type="button" x-show="prev" x-transition.opacity x-cloak @click="mover(-1)" aria-label="Cursos anteriores"
+                    class="absolute top-1/2 -translate-y-1/2 -left-3 lg:-left-6 z-30 w-12 h-12 rounded-full bg-white text-primary shadow-xl border border-gray-100 hidden sm:flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <button type="button" x-show="next" x-transition.opacity x-cloak @click="mover(1)" aria-label="Más cursos"
+                    class="absolute top-1/2 -translate-y-1/2 -right-3 lg:-right-6 z-30 w-12 h-12 rounded-full bg-white text-primary shadow-xl border border-gray-100 hidden sm:flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+            </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
